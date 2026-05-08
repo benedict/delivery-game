@@ -34,22 +34,8 @@
         <!-- Flow Efficiency -->
         <section class="bg-blue-50 border-2 border-black p-4">
           <h3 class="text-xl font-black text-black mb-3 uppercase">⚡ Flow Efficiency</h3>
-          <p class="text-sm font-bold text-gray-700 mb-3 leading-relaxed">
-            Flow efficiency determines how much work your team can accomplish each week. It's calculated from your code health:
-          </p>
-          <div class="bg-white border-2 border-black p-3 space-y-1 text-xs font-black">
-            <div class="flex justify-between"><span>Code Health ≥ 80:</span> <span class="text-green-700">90% efficient ✨</span></div>
-            <div class="flex justify-between"><span>Code Health 50-79:</span> <span class="text-green-600">80% efficient</span></div>
-            <div class="flex justify-between"><span>Code Health 20-49:</span> <span class="text-yellow-600">70% efficient</span></div>
-            <div class="flex justify-between"><span>Code Health 0-19:</span> <span class="text-orange-600">60% efficient</span></div>
-            <div class="flex justify-between"><span>Code Health -20 to -1:</span> <span class="text-red-600">50% efficient</span></div>
-            <div class="flex justify-between"><span>Code Health &lt; -20:</span> <span class="text-red-700">40% efficient 💀</span></div>
-          </div>
-          <p class="text-sm font-black text-gray-700 mt-3 bg-amber-100 border-2 border-black p-2">
-            📊 Weekly Capacity = Base Capacity × Flow Efficiency
-          </p>
-          <p class="text-xs font-bold text-gray-600 mt-2 leading-relaxed">
-            Example: 100 capacity with healthy code (90%) = 90 points/week. With poor code (40%) = only 40 points/week. That's a 2.25x difference!
+          <p class="text-sm font-bold text-gray-700 leading-relaxed">
+            Healthy code lets your team focus on new work. Unhealthy code drags time into rework, firefighting, and bug-chasing. Your weekly capacity is base capacity scaled by how much of it actually reaches new work — so code health is a capacity multiplier, not just a quality measure. At maximum code health your team operates at full strength; in deep crisis, capacity drops to roughly a quarter.
           </p>
         </section>
 
@@ -92,17 +78,8 @@
         <!-- Context Switching -->
         <section class="bg-yellow-50 border-2 border-black p-4">
           <h3 class="text-xl font-black text-black mb-3 uppercase">🔀 Context Switching</h3>
-          <p class="text-sm font-bold text-gray-700 mb-2 leading-relaxed">
-            Working on too many things at once reduces efficiency:
-          </p>
-          <div class="bg-white border-2 border-black p-3 space-y-1 text-xs font-black">
-            <div class="flex justify-between"><span>1 item:</span> <span class="text-green-700">100% efficiency</span></div>
-            <div class="flex justify-between"><span>2 items:</span> <span class="text-green-600">95% efficiency</span></div>
-            <div class="flex justify-between"><span>3 items:</span> <span class="text-yellow-600">85% efficiency</span></div>
-            <div class="flex justify-between"><span>4+ items:</span> <span class="text-orange-600">70% efficiency</span></div>
-          </div>
-          <p class="text-xs font-bold text-gray-600 mt-2 leading-relaxed">
-            Focus your team's effort on fewer items to maximize progress!
+          <p class="text-sm font-bold text-gray-700 leading-relaxed">
+            Splitting your team across many things at once costs more than it looks. Each additional active item drops the efficiency of the whole team. Fewer parallel items, faster delivery overall.
           </p>
         </section>
 
@@ -114,100 +91,25 @@
           </p>
           <ul class="text-xs font-bold text-gray-700 space-y-2 leading-relaxed">
             <li class="bg-red-100 border-2 border-black p-2">
-              <strong>🚨 Security Incident (Code Health &lt; -50):</strong> Forces 2-week emergency fix, blocks all other work
+              <strong>🚨 Security Incident:</strong> Forces an emergency fix that blocks all other work
             </li>
             <li class="bg-red-100 border-2 border-black p-2">
-              <strong>💔 Customer Churn (Satisfaction &lt; 20):</strong> Lose business value and market position
+              <strong>💔 Customer Churn:</strong> Lose business value and market position
             </li>
             <li class="bg-red-100 border-2 border-black p-2">
-              <strong>🏃 Engineering Exodus (Code Health &lt; 10 for 3+ weeks):</strong> Engineers quit, lose capacity
+              <strong>🏃 Engineering Exodus:</strong> Engineers quit, lose capacity
             </li>
             <li class="bg-green-100 border-2 border-black p-2">
-              <strong>✨ Big Client (Market Position &gt; 70):</strong> Unlock high-value enterprise deal
+              <strong>✨ Big Client:</strong> Unlock high-value enterprise deal
             </li>
           </ul>
         </section>
 
-        <!-- Strategy Tips -->
+        <!-- Closing note -->
         <section class="bg-violet-50 border-2 border-black p-4">
-          <h3 class="text-xl font-black text-black mb-3 uppercase">💡 Strategy Tips</h3>
-          <ul class="text-sm font-bold text-gray-700 space-y-2 leading-relaxed list-disc list-inside">
-            <li>Don't let code health drop too low - you'll slow down dramatically</li>
-            <li>Fix bugs early before they compound</li>
-            <li>Invest in improvements when you can afford the time</li>
-            <li>Focus on fewer items to avoid context switching penalties</li>
-            <li>Watch for deadlines on features - expired opportunities are lost</li>
-            <li>Balance is key - all features or all improvements both lead to failure!</li>
-          </ul>
-        </section>
-
-        <!-- Real World Application -->
-        <section class="bg-gradient-to-br from-amber-100 to-yellow-100 border-4 border-black p-5">
-          <h3 class="text-2xl font-black text-black mb-4 uppercase">🌍 Real World: Improving Your Team</h3>
-
-          <div class="space-y-4">
-            <div>
-              <h4 class="text-lg font-black text-black mb-2">📈 Improve Flow Efficiency</h4>
-              <ul class="text-sm font-bold text-gray-700 space-y-1 leading-relaxed list-disc list-inside ml-2">
-                <li><strong>Reduce WIP limits:</strong> Limit work-in-progress per person/team (Kanban principle)</li>
-                <li><strong>Minimize interruptions:</strong> Create focus time blocks, batch meetings</li>
-                <li><strong>Automate testing:</strong> Fast CI/CD pipelines catch issues early</li>
-                <li><strong>Remove blockers quickly:</strong> Daily standups to identify and resolve impediments</li>
-                <li><strong>Improve onboarding:</strong> Reduce ramp-up time for new engineers</li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 class="text-lg font-black text-black mb-2">🏥 Improve Code Health</h4>
-              <ul class="text-sm font-bold text-gray-700 space-y-1 leading-relaxed list-disc list-inside ml-2">
-                <li><strong>Pair programming:</strong> Share knowledge, catch bugs early, improve design</li>
-                <li><strong>Code reviews:</strong> Enforce standards, spread knowledge, maintain quality</li>
-                <li><strong>Refactor regularly:</strong> Don't wait - small improvements compound</li>
-                <li><strong>Write tests first (TDD):</strong> Better design, confidence to change code</li>
-                <li><strong>Monitor technical debt:</strong> Track code metrics, prioritize improvements</li>
-                <li><strong>Document decisions:</strong> ADRs (Architecture Decision Records) prevent confusion</li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 class="text-lg font-black text-black mb-2">⚖️ Balance Features & Quality</h4>
-              <ul class="text-sm font-bold text-gray-700 space-y-1 leading-relaxed list-disc list-inside ml-2">
-                <li><strong>20% time rule:</strong> Reserve ~20% capacity for tech debt/improvements</li>
-                <li><strong>Include improvements in sprints:</strong> Make them visible, not "extra work"</li>
-                <li><strong>Measure velocity impact:</strong> Show leadership how debt slows delivery</li>
-                <li><strong>Scout rule:</strong> "Leave code better than you found it" on every change</li>
-                <li><strong>Architectural spikes:</strong> Invest upfront in critical technical decisions</li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 class="text-lg font-black text-black mb-2">📊 Measure What Matters</h4>
-              <ul class="text-sm font-bold text-gray-700 space-y-1 leading-relaxed list-disc list-inside ml-2">
-                <li><strong>DORA metrics:</strong> Deployment frequency, lead time, MTTR, change failure rate</li>
-                <li><strong>Cycle time:</strong> Time from code start to production (aim to reduce)</li>
-                <li><strong>Bug escape rate:</strong> How many bugs reach production vs caught in dev</li>
-                <li><strong>Team happiness:</strong> Survey regularly - unhappy teams produce poor code</li>
-                <li><strong>Code coverage:</strong> Not perfect, but trends show investment in quality</li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 class="text-lg font-black text-black mb-2">🎯 Cultural Practices</h4>
-              <ul class="text-sm font-bold text-gray-700 space-y-1 leading-relaxed list-disc list-inside ml-2">
-                <li><strong>Blameless retrospectives:</strong> Learn from incidents without punishment</li>
-                <li><strong>Psychological safety:</strong> Team members can admit mistakes, ask questions</li>
-                <li><strong>Celebrate refactoring:</strong> Recognize improvements, not just features</li>
-                <li><strong>Educate stakeholders:</strong> Help leadership understand debt's business impact</li>
-                <li><strong>Senior engineers mentor:</strong> Level up the whole team, compound knowledge</li>
-              </ul>
-            </div>
-
-            <div class="bg-white border-2 border-black p-3 mt-4">
-              <p class="text-sm font-black text-gray-800 leading-relaxed">
-                💎 <strong>Key Insight:</strong> Technical debt isn't just a code problem—it's a business problem. Slow delivery, bugs, and team attrition all hurt the bottom line. Frame quality improvements as business investments, not "nice to haves."
-              </p>
-            </div>
-          </div>
+          <p class="text-sm font-bold text-gray-700 leading-relaxed">
+            There is no single right strategy. What works for the Startup may sink the Legacy System. Read the metrics, watch the events, and find the moves your scenario rewards. Some practices keep paying off after they complete; their effect surfaces in the game header.
+          </p>
         </section>
       </div>
 
