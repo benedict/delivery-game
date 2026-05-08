@@ -158,8 +158,6 @@ export function checkForEvents(metrics, history, week, state = {}, phase = 'pre'
     if (event.trigger(metrics, enrichedHistory, week, state)) {
       triggeredEvents.push({
         ...event,
-        event,
-        outcome: event.outcome,
         week
       });
     }

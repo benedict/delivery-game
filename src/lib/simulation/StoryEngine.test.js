@@ -42,11 +42,10 @@ describe('StoryEngine', () => {
 
   it('should generate story for triggered events', () => {
     const event = {
-      event: {
-        name: 'Customer Churn',
-        type: 'crisis',
-        description: 'Frustrated customers are leaving'
-      }
+      id: 'customerChurn',
+      name: 'Customer Churn',
+      type: 'crisis',
+      description: 'Frustrated customers are leaving'
     };
 
     const story = generateEventStory(event);
@@ -57,11 +56,17 @@ describe('StoryEngine', () => {
 
   it('should generate different stories for different event types', () => {
     const crisisEvent = {
-      event: { name: 'Security Incident', type: 'crisis', description: 'Critical vulnerability' }
+      id: 'securityIncident',
+      name: 'Security Incident',
+      type: 'crisis',
+      description: 'Critical vulnerability'
     };
 
     const positiveEvent = {
-      event: { name: 'Big Client', type: 'positive', description: 'Major client interested' }
+      id: 'bigClient',
+      name: 'Big Client',
+      type: 'positive',
+      description: 'Major client interested'
     };
 
     const crisisStory = generateEventStory(crisisEvent);

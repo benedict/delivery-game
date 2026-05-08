@@ -204,6 +204,10 @@ function createGameStore() {
 
         newMetrics.flowEfficiency = calculateFlowEfficiency(newMetrics.codeHealth);
 
+        // Advance bonus maturity based on end-of-week stress signals (before pre-phase events)
+        const allocatedItemCount = Object.keys(state.capacityAllocation).length;
+        newActiveBonuses = updateBonusMaturity(newActiveBonuses, newMetrics, allocatedItemCount);
+
         // Check for events (pre-phase: existing events without explicit phase)
         const eventState = {
           scenario: state.scenario,
@@ -233,10 +237,6 @@ function createGameStore() {
         });
 
         newMetrics.flowEfficiency = calculateFlowEfficiency(newMetrics.codeHealth);
-
-        // Advance bonus maturity based on end-of-week stress signals
-        const allocatedItemCount = Object.keys(state.capacityAllocation).length;
-        newActiveBonuses = updateBonusMaturity(newActiveBonuses, newMetrics, allocatedItemCount);
 
         // Apply burn rate for scenarios that have it (e.g. startup)
         const scenario = getScenario(state.scenario);

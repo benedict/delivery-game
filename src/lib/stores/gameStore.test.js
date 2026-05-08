@@ -519,9 +519,9 @@ describe('gameStore - final review fixes', () => {
     const state = get(gameStore);
     const event = state.history.events.find(e => e.id === 'securityIncident');
     expect(event).toBeDefined();
-    // Story engine reads event.event.name and event.event.description
-    expect(event.event).toBeDefined();
-    expect(event.event.name).toBeDefined();
+    // Story engine reads event.name and event.description directly (flat shape)
+    expect(event.name).toBeDefined();
+    expect(event.description).toBeDefined();
     expect(event.outcome).toBeDefined();
   });
 

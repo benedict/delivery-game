@@ -25,7 +25,7 @@ describe('EventSystem', () => {
     const events = checkForEvents(metrics, history, 5);
 
     expect(events).toContainEqual(expect.objectContaining({
-      event: EVENTS.customerChurn
+      id: EVENTS.customerChurn.id
     }));
   });
 
@@ -54,7 +54,7 @@ describe('EventSystem', () => {
 
     const events = checkForEvents(metrics, history, 4);
 
-    const bigClient = events.find(e => e.event.id === 'bigClient');
+    const bigClient = events.find(e => e.id === 'bigClient');
     expect(bigClient).toBeDefined();
   });
 

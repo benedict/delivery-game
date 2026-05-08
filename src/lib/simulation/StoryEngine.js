@@ -41,18 +41,18 @@ export function generateImprovementStory(improvement, outcome) {
  * @returns {string} Story text
  */
 export function generateEventStory(triggeredEvent) {
-  const { event } = triggeredEvent;
+  const { id, name, description } = triggeredEvent;
 
   const eventStories = {
-    customerChurn: `⚠️  **${event.name}:** Frustrated by bugs and slow feature delivery, several key customers have churned to competitors. The sales team is panicking and blaming engineering.`,
-    bigClient: `🎉 **${event.name}:** ${event.description}! This could be a game-changing deal if you can deliver what they need on time.`,
-    engineeringExodus: `🚨 **${event.name}:** Fed up with the endless tech debt and fire-fighting, several engineers have quit. The remaining team is stretched thin and morale is at an all-time low.`,
-    securityIncident: `🔥 **${event.name}:** ${event.description}. This is a full-blown crisis. All hands must drop everything to fix this immediately.`,
-    competitorLaunch: `⚡ **${event.name}:** ${event.description}. You need to respond quickly or risk losing market share.`,
-    talentAttraction: `✨ **${event.name}:** ${event.description}. Talented engineers are reaching out, attracted by your team's reputation for quality work.`
+    customerChurn: `⚠️  **${name}:** Frustrated by bugs and slow feature delivery, several key customers have churned to competitors. The sales team is panicking and blaming engineering.`,
+    bigClient: `🎉 **${name}:** ${description}! This could be a game-changing deal if you can deliver what they need on time.`,
+    engineeringExodus: `🚨 **${name}:** Fed up with the endless tech debt and fire-fighting, several engineers have quit. The remaining team is stretched thin and morale is at an all-time low.`,
+    securityIncident: `🔥 **${name}:** ${description}. This is a full-blown crisis. All hands must drop everything to fix this immediately.`,
+    competitorLaunch: `⚡ **${name}:** ${description}. You need to respond quickly or risk losing market share.`,
+    talentAttraction: `✨ **${name}:** ${description}. Talented engineers are reaching out, attracted by your team's reputation for quality work.`
   };
 
-  return eventStories[event.id] || `**${event.name}:** ${event.description}`;
+  return eventStories[id] || `**${name}:** ${description}`;
 }
 
 /**
