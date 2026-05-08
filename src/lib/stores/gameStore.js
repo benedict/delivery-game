@@ -38,7 +38,8 @@ function createGameStore() {
         victoryType: null,
         victoryConditions: scenario.victoryConditions,
         gameOver: false,
-        victory: false
+        victory: false,
+        lossReason: null
       };
 
       set(initialState);
@@ -342,6 +343,14 @@ function createGameStore() {
           }
         });
 
+        // Determine loss reason when the game ends in defeat
+        let lossReason = null;
+        if (fundingPulled) {
+          lossReason = 'fundingPulled';
+        } else if (gameOver && !victory) {
+          lossReason = 'timeOut';
+        }
+
         return {
           ...state,
           week: newWeek,
@@ -364,6 +373,7 @@ function createGameStore() {
           },
           gameOver: fundingPulled ? true : gameOver,
           victory: fundingPulled ? false : victory,
+          lossReason,
           lastWeekCompleted: completedItems,
           lastWeekEfficiency: efficiencyPenalty
         };

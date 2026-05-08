@@ -211,7 +211,19 @@
 
     {:else if gameState === 'gameOver' && game}
       <div class="bg-white border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] p-12 max-w-2xl mx-auto text-center">
-        {#if game.victory}
+        {#if game.victory && game.victoryType === 'acquisition'}
+          <div class="mb-8">
+            <div class="text-8xl mb-6">🤝</div>
+            <h2 class="text-6xl font-black text-black mb-6 uppercase bg-fuchsia-300 border-4 border-black inline-block px-8 py-4 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">Acquired!</h2>
+            <p class="text-2xl font-black text-black mb-4">A larger company bought you out. Alternate victory achieved.</p>
+            <div class="bg-yellow-300 border-2 border-black p-4 mb-3 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <p class="text-xl font-black text-black">Final Business Value: £{game.metrics.businessValue}K</p>
+            </div>
+            <div class="bg-blue-300 border-2 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <p class="text-xl font-black text-black">Code Health: {game.metrics.codeHealth}</p>
+            </div>
+          </div>
+        {:else if game.victory}
           <div class="mb-8">
             <div class="text-8xl mb-6">🎉</div>
             <h2 class="text-6xl font-black text-black mb-6 uppercase bg-green-300 border-4 border-black inline-block px-8 py-4 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">Victory!</h2>
@@ -221,6 +233,18 @@
             </div>
             <div class="bg-blue-300 border-2 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <p class="text-xl font-black text-black">Code Health: {game.metrics.codeHealth}</p>
+            </div>
+          </div>
+        {:else if game.lossReason === 'fundingPulled'}
+          <div class="mb-8">
+            <div class="text-8xl mb-6">📉</div>
+            <h2 class="text-6xl font-black text-black mb-6 uppercase bg-red-300 border-4 border-black inline-block px-8 py-4 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">Funding Pulled</h2>
+            <p class="text-2xl font-black text-black mb-4">Investors have lost confidence. The plug has been pulled.</p>
+            <div class="bg-yellow-300 border-2 border-black p-4 mb-3 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <p class="text-lg font-black text-black">Final Business Value: £{game.metrics.businessValue}K (needed £{game.victoryConditions.businessValue}K)</p>
+            </div>
+            <div class="bg-blue-300 border-2 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <p class="text-lg font-black text-black">Investor Confidence: {game.metrics.investorConfidence}</p>
             </div>
           </div>
         {:else}
