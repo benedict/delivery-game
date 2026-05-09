@@ -92,3 +92,44 @@ export function generateTradeoffClause(state) {
 
   return null;
 }
+
+const CRISIS_EVENT_IDS = new Set([
+  'engineeringExodus',
+  'securityIncident',
+  'customerChurn'
+]);
+
+/**
+ * Produce a conditional event-driven clause based on what happened during the run.
+ * Priority order: engineering exodus > security incident > customer churn > down round threat
+ * > big client > clean-run discipline note.
+ * @param {object} state - Final game state
+ * @returns {string|null} Event clause or null
+ */
+export function generateEventClause(state) {
+  const events = state.history?.events ?? [];
+  const ids = new Set(events.map(e => e.id));
+
+  if (ids.has('engineeringExodus')) {
+    return 'When the engineers walked, the rest of the run got harder. The team votes with their feet before they vote with their words.';
+  }
+  if (ids.has('securityIncident')) {
+    return 'The security incident wasn\'t a freak event. It was the codebase telling you the truth about what shortcuts compound into.';
+  }
+  if (ids.has('customerChurn')) {
+    return 'Delight is a leading indicator of growth. You let it slip and the dashboard caught up.';
+  }
+  if (ids.has('downRoundThreat')) {
+    return 'The down-round threat was a warning, not a punishment. Investors were telling you what they were about to do.';
+  }
+  if (ids.has('bigClient')) {
+    return 'The enterprise deal validated the trajectory. It\'s also a future obligation — large customers expect more, not less.';
+  }
+
+  const hadCrisis = events.some(e => CRISIS_EVENT_IDS.has(e.id));
+  if (state.victory && !hadCrisis) {
+    return 'You navigated the run without a single crisis event. That\'s the discipline most teams don\'t have.';
+  }
+
+  return null;
+}

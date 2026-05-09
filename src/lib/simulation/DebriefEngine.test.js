@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { generateOutcomeClause, generateTradeoffClause } from './DebriefEngine.js';
+import { generateOutcomeClause, generateTradeoffClause, generateEventClause } from './DebriefEngine.js';
 
 function buildState(overrides = {}) {
   return {
@@ -203,6 +203,77 @@ describe('DebriefEngine - generateTradeoffClause', () => {
     });
     expect(generateTradeoffClause(state)).toBe(
       'The codebase is fragile. Whatever comes next will be harder than this was.'
+    );
+  });
+});
+
+describe('DebriefEngine - generateEventClause', () => {
+  it('returns null when no notable event pattern is present', () => {
+    const state = buildState({
+      history: { events: [{ id: 'investorCheckIn', week: 4 }] }
+    });
+    expect(generateEventClause(state)).toBeNull();
+  });
+
+  it('engineering exodus dominates other events', () => {
+    const state = buildState({
+      history: { events: [
+        { id: 'engineeringExodus', week: 7 },
+        { id: 'customerChurn', week: 9 }
+      ]}
+    });
+    expect(generateEventClause(state)).toBe(
+      'When the engineers walked, the rest of the run got harder. The team votes with their feet before they vote with their words.'
+    );
+  });
+
+  it('security incident surfaces shortcuts-compound framing', () => {
+    const state = buildState({
+      history: { events: [{ id: 'securityIncident', week: 8 }] }
+    });
+    expect(generateEventClause(state)).toBe(
+      'The security incident wasn\'t a freak event. It was the codebase telling you the truth about what shortcuts compound into.'
+    );
+  });
+
+  it('customer churn surfaces leading-indicator framing', () => {
+    const state = buildState({
+      history: { events: [{ id: 'customerChurn', week: 6 }] }
+    });
+    expect(generateEventClause(state)).toBe(
+      'Delight is a leading indicator of growth. You let it slip and the dashboard caught up.'
+    );
+  });
+
+  it('big client deal surfaces obligation framing on a win', () => {
+    const state = buildState({
+      victory: true,
+      victoryType: 'primary',
+      history: { events: [{ id: 'bigClient', week: 5 }] }
+    });
+    expect(generateEventClause(state)).toBe(
+      'The enterprise deal validated the trajectory. It\'s also a future obligation — large customers expect more, not less.'
+    );
+  });
+
+  it('down round threat is the warning before funding pulled', () => {
+    const state = buildState({
+      lossReason: 'fundingPulled',
+      history: { events: [{ id: 'downRoundThreat', week: 6 }] }
+    });
+    expect(generateEventClause(state)).toBe(
+      'The down-round threat was a warning, not a punishment. Investors were telling you what they were about to do.'
+    );
+  });
+
+  it('clean run with no crisis events earns the discipline note', () => {
+    const state = buildState({
+      victory: true,
+      victoryType: 'primary',
+      history: { events: [{ id: 'investorCheckIn', week: 4 }, { id: 'investorCheckIn', week: 8 }] }
+    });
+    expect(generateEventClause(state)).toBe(
+      'You navigated the run without a single crisis event. That\'s the discipline most teams don\'t have.'
     );
   });
 });
