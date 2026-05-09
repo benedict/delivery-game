@@ -133,3 +133,18 @@ export function generateEventClause(state) {
 
   return null;
 }
+
+/**
+ * Compose the full end-game debrief paragraph from up to three conditional clauses.
+ * Outcome clause is always present; trade-off and event clauses may be null and are filtered out.
+ * @param {object} state - Final game state
+ * @returns {string} The full debrief paragraph
+ */
+export function generateDebrief(state) {
+  const clauses = [
+    generateOutcomeClause(state),
+    generateTradeoffClause(state),
+    generateEventClause(state)
+  ].filter(Boolean);
+  return clauses.join(' ');
+}

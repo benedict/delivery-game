@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { generateOutcomeClause, generateTradeoffClause, generateEventClause } from './DebriefEngine.js';
+import { generateOutcomeClause, generateTradeoffClause, generateEventClause, generateDebrief } from './DebriefEngine.js';
 
 function buildState(overrides = {}) {
   return {
@@ -274,6 +274,55 @@ describe('DebriefEngine - generateEventClause', () => {
     });
     expect(generateEventClause(state)).toBe(
       'You navigated the run without a single crisis event. That\'s the discipline most teams don\'t have.'
+    );
+  });
+});
+
+describe('DebriefEngine - generateDebrief', () => {
+  it('returns just the outcome clause when neither trade-off nor event clause applies', () => {
+    const state = buildState({
+      victory: false,
+      lossReason: 'timeOut',
+      metrics: { ...buildState().metrics, codeHealth: 50, businessValue: 100 },
+      history: { events: [{ id: 'investorCheckIn', week: 4 }] }
+    });
+    expect(generateDebrief(state)).toBe('You ran out of weeks before you ran out of ideas.');
+  });
+
+  it('joins outcome and trade-off clauses when both apply', () => {
+    const state = buildState({
+      victory: false,
+      lossReason: 'timeOut',
+      metrics: { ...buildState().metrics, codeHealth: -10, businessValue: 100 },
+      capacityAllocation: { a: 25, b: 25, c: 25, d: 25 },
+      history: { events: [{ id: 'investorCheckIn', week: 4 }] }
+    });
+    expect(generateDebrief(state)).toBe(
+      'You ran out of weeks before you ran out of ideas. You spent the last weeks spread across too many things at once. Focus would have closed the gap faster.'
+    );
+  });
+
+  it('joins outcome and event clauses when trade-off does not apply', () => {
+    const state = buildState({
+      victory: true,
+      victoryType: 'primary',
+      metrics: { ...buildState().metrics, codeHealth: 50, businessValue: 540 },
+      history: { events: [{ id: 'engineeringExodus', week: 7 }] }
+    });
+    expect(generateDebrief(state)).toBe(
+      'You delivered £540K and made the runway. When the engineers walked, the rest of the run got harder. The team votes with their feet before they vote with their words.'
+    );
+  });
+
+  it('joins all three clauses when all apply', () => {
+    const state = buildState({
+      victory: true,
+      victoryType: 'primary',
+      metrics: { ...buildState().metrics, codeHealth: -10, businessValue: 540 },
+      history: { events: [{ id: 'engineeringExodus', week: 7 }] }
+    });
+    expect(generateDebrief(state)).toBe(
+      'You delivered £540K and made the runway. The codebase is fragile. Whatever comes next will be harder than this was. When the engineers walked, the rest of the run got harder. The team votes with their feet before they vote with their words.'
     );
   });
 });
