@@ -70,4 +70,12 @@
       across the run.
     </div>
   </div>
+
+  <!-- Debrief paragraph -->
+  <div class="p-6 space-y-4 border-b-4 border-black bg-amber-50">
+    <h3 class="text-lg font-black text-black uppercase">What Happened</h3>
+    <p class="text-base font-bold text-gray-800 leading-relaxed">
+      {debrief}
+    </p>
+  </div>
 </div>
