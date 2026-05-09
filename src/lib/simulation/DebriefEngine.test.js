@@ -121,6 +121,17 @@ describe('DebriefEngine - generateOutcomeClause', () => {
     });
     expect(generateOutcomeClause(state)).toBe('You hit the number but the foundation cracked. Next quarter starts harder.');
   });
+
+  it('greenfield time-out, both BV and health missed', () => {
+    const state = buildState({
+      scenario: 'greenfield',
+      victory: false,
+      lossReason: 'timeOut',
+      victoryConditions: { businessValue: 600, codeHealth: 70, weeks: 15 },
+      metrics: { ...buildState().metrics, businessValue: 300, codeHealth: 40 }
+    });
+    expect(generateOutcomeClause(state)).toBe('Even with a clean slate, the trade-offs caught up.');
+  });
 });
 
 describe('DebriefEngine - generateTradeoffClause', () => {

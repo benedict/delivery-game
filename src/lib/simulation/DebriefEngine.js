@@ -42,8 +42,9 @@ export function generateOutcomeClause(state) {
   if (victory) {
     return `You built it right from the start and delivered £${bv}K. This is the rarer outcome.`;
   }
+  const bvMet = bv >= victoryConditions.businessValue;
   const healthMet = metrics.codeHealth >= victoryConditions.codeHealth;
-  if (!healthMet) {
+  if (bvMet && !healthMet) {
     return 'You hit the number but the foundation cracked. Next quarter starts harder.';
   }
   return 'Even with a clean slate, the trade-offs caught up.';

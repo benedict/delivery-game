@@ -373,6 +373,7 @@ function createGameStore() {
           },
           gameOver: fundingPulled ? true : gameOver,
           victory: fundingPulled ? false : victory,
+          victoryType: victory && !fundingPulled ? 'primary' : state.victoryType,
           lossReason,
           lastWeekCompleted: completedItems,
           lastWeekEfficiency: efficiencyPenalty
