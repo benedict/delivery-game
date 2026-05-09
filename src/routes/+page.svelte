@@ -5,6 +5,7 @@
   import GameHeader from '../lib/components/simulation/GameHeader.svelte';
   import DecisionPanel from '../lib/components/simulation/DecisionPanel.svelte';
   import HelpModal from '../lib/components/simulation/HelpModal.svelte';
+  import DebriefScreen from '../lib/components/simulation/DebriefScreen.svelte';
 
   let gameState = 'intro'; // intro, scenarioSelect, scenarioStory, playing, gameOver
   let selectedScenario = null;
@@ -210,64 +211,7 @@
       </div>
 
     {:else if gameState === 'gameOver' && game}
-      <div class="bg-white border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] p-12 max-w-2xl mx-auto text-center">
-        {#if game.victory && game.victoryType === 'acquisition'}
-          <div class="mb-8">
-            <div class="text-8xl mb-6">🤝</div>
-            <h2 class="text-6xl font-black text-black mb-6 uppercase bg-fuchsia-300 border-4 border-black inline-block px-8 py-4 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">Acquired!</h2>
-            <p class="text-2xl font-black text-black mb-4">A larger company bought you out. Alternate victory achieved.</p>
-            <div class="bg-yellow-300 border-2 border-black p-4 mb-3 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <p class="text-xl font-black text-black">Final Business Value: £{game.metrics.businessValue}K</p>
-            </div>
-            <div class="bg-blue-300 border-2 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <p class="text-xl font-black text-black">Code Health: {game.metrics.codeHealth}</p>
-            </div>
-          </div>
-        {:else if game.victory}
-          <div class="mb-8">
-            <div class="text-8xl mb-6">🎉</div>
-            <h2 class="text-6xl font-black text-black mb-6 uppercase bg-green-300 border-4 border-black inline-block px-8 py-4 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">Victory!</h2>
-            <p class="text-2xl font-black text-black mb-4">You achieved your goals!</p>
-            <div class="bg-yellow-300 border-2 border-black p-4 mb-3 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <p class="text-xl font-black text-black">Final Business Value: £{game.metrics.businessValue}K</p>
-            </div>
-            <div class="bg-blue-300 border-2 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <p class="text-xl font-black text-black">Code Health: {game.metrics.codeHealth}</p>
-            </div>
-          </div>
-        {:else if game.lossReason === 'fundingPulled'}
-          <div class="mb-8">
-            <div class="text-8xl mb-6">📉</div>
-            <h2 class="text-6xl font-black text-black mb-6 uppercase bg-red-300 border-4 border-black inline-block px-8 py-4 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">Funding Pulled</h2>
-            <p class="text-2xl font-black text-black mb-4">Investors have lost confidence. The plug has been pulled.</p>
-            <div class="bg-yellow-300 border-2 border-black p-4 mb-3 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <p class="text-lg font-black text-black">Final Business Value: £{game.metrics.businessValue}K (needed £{game.victoryConditions.businessValue}K)</p>
-            </div>
-            <div class="bg-blue-300 border-2 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <p class="text-lg font-black text-black">Investor Confidence: {game.metrics.investorConfidence}</p>
-            </div>
-          </div>
-        {:else}
-          <div class="mb-8">
-            <div class="text-8xl mb-6">⏰</div>
-            <h2 class="text-6xl font-black text-black mb-6 uppercase bg-red-300 border-4 border-black inline-block px-8 py-4 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">Time's Up!</h2>
-            <p class="text-2xl font-black text-black mb-4">You didn't meet the victory conditions in time.</p>
-            <div class="bg-yellow-300 border-2 border-black p-4 mb-3 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <p class="text-lg font-black text-black">Final Business Value: £{game.metrics.businessValue}K (needed £{game.victoryConditions.businessValue}K)</p>
-            </div>
-            <div class="bg-blue-300 border-2 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <p class="text-lg font-black text-black">Code Health: {game.metrics.codeHealth}</p>
-            </div>
-          </div>
-        {/if}
-
-        <button
-          class="px-8 py-4 bg-gradient-to-r from-violet-500 to-purple-500 text-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:from-violet-600 hover:to-purple-600 transition-colors font-black text-2xl uppercase"
-          on:click={restartGame}
-        >
-          Play Again
-        </button>
-      </div>
+      <DebriefScreen state={game} onPlayAgain={restartGame} />
 
     {:else if gameState === 'playing' && game}
       <div class="flex justify-between mb-4 max-w-5xl mx-auto">
