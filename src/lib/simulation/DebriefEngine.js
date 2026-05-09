@@ -48,3 +48,47 @@ export function generateOutcomeClause(state) {
   }
   return 'Even with a clean slate, the trade-offs caught up.';
 }
+
+/**
+ * Produce a conditional trade-off clause based on metric extremes at end of game.
+ * Returns null when no condition matches. When multiple conditions are true,
+ * priority is: crisis code > low satisfaction > acquisition market position > WIP > sustainable growth praise.
+ * @param {object} state - Final game state
+ * @returns {string|null} Trade-off clause or null
+ */
+export function generateTradeoffClause(state) {
+  const { victory, victoryType, metrics, capacityAllocation } = state;
+
+  // Crisis code on a win — highest-priority warning
+  if (victory && metrics.codeHealth < 0) {
+    return 'The codebase is fragile. Whatever comes next will be harder than this was.';
+  }
+
+  // Low satisfaction on a win
+  if (victory && metrics.satisfaction < 20) {
+    return 'Customers are not on board with what you shipped.';
+  }
+
+  // Acquisition: market position
+  if (victory && victoryType === 'acquisition') {
+    if (metrics.marketPosition > 70) {
+      return 'The story you sold was real — strong market position, healthy team. The buyer got what they paid for.';
+    }
+    if (metrics.marketPosition < 0) {
+      return 'The buyer paid for the brand, not the substance. They will discover this.';
+    }
+  }
+
+  // High WIP at end (more applicable on losses but works either way)
+  const wipCount = capacityAllocation ? Object.keys(capacityAllocation).length : 0;
+  if (wipCount > 3) {
+    return 'You spent the last weeks spread across too many things at once. Focus would have closed the gap faster.';
+  }
+
+  // Sustainable-growth praise (Startup only)
+  if (victory && victoryType === 'primary' && state.scenario === 'startup' && metrics.codeHealth > 50) {
+    return 'Most teams that hit aggressive targets do it by accumulating debt they\'ll pay back at compound interest. You didn\'t.';
+  }
+
+  return null;
+}

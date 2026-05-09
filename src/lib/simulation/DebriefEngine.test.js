@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { generateOutcomeClause } from './DebriefEngine.js';
+import { generateOutcomeClause, generateTradeoffClause } from './DebriefEngine.js';
 
 function buildState(overrides = {}) {
   return {
@@ -120,5 +120,89 @@ describe('DebriefEngine - generateOutcomeClause', () => {
       metrics: { ...buildState().metrics, businessValue: 620, codeHealth: 40 }
     });
     expect(generateOutcomeClause(state)).toBe('You hit the number but the foundation cracked. Next quarter starts harder.');
+  });
+});
+
+describe('DebriefEngine - generateTradeoffClause', () => {
+  it('returns null when no trade-off condition matches', () => {
+    const state = buildState({ victory: true, victoryType: 'primary' });
+    expect(generateTradeoffClause(state)).toBeNull();
+  });
+
+  it('startup primary win with healthy code praises sustainable growth', () => {
+    const state = buildState({
+      victory: true,
+      victoryType: 'primary',
+      metrics: { ...buildState().metrics, codeHealth: 60, satisfaction: 50, marketPosition: 50 }
+    });
+    expect(generateTradeoffClause(state)).toBe(
+      'Most teams that hit aggressive targets do it by accumulating debt they\'ll pay back at compound interest. You didn\'t.'
+    );
+  });
+
+  it('any win with crisis code names the fragility', () => {
+    const state = buildState({
+      victory: true,
+      victoryType: 'primary',
+      metrics: { ...buildState().metrics, codeHealth: -10 }
+    });
+    expect(generateTradeoffClause(state)).toBe(
+      'The codebase is fragile. Whatever comes next will be harder than this was.'
+    );
+  });
+
+  it('any win with low satisfaction names the customer disconnect', () => {
+    const state = buildState({
+      victory: true,
+      victoryType: 'primary',
+      metrics: { ...buildState().metrics, codeHealth: 50, satisfaction: 15 }
+    });
+    expect(generateTradeoffClause(state)).toBe('Customers are not on board with what you shipped.');
+  });
+
+  it('acquisition with high market position validates the buyer', () => {
+    const state = buildState({
+      victory: true,
+      victoryType: 'acquisition',
+      metrics: { ...buildState().metrics, codeHealth: 50, marketPosition: 80 }
+    });
+    expect(generateTradeoffClause(state)).toBe(
+      'The story you sold was real — strong market position, healthy team. The buyer got what they paid for.'
+    );
+  });
+
+  it('acquisition with low market position names the buyer\'s mistake', () => {
+    const state = buildState({
+      victory: true,
+      victoryType: 'acquisition',
+      metrics: { ...buildState().metrics, codeHealth: 50, marketPosition: -10 }
+    });
+    expect(generateTradeoffClause(state)).toBe(
+      'The buyer paid for the brand, not the substance. They will discover this.'
+    );
+  });
+
+  it('high WIP at end names focus deficit', () => {
+    const state = buildState({
+      victory: false,
+      lossReason: 'timeOut',
+      metrics: { ...buildState().metrics, codeHealth: 50 },
+      capacityAllocation: { a: 25, b: 25, c: 25, d: 25 }
+    });
+    expect(generateTradeoffClause(state)).toBe(
+      'You spent the last weeks spread across too many things at once. Focus would have closed the gap faster.'
+    );
+  });
+
+  it('crisis code beats low satisfaction (single clause priority)', () => {
+    // Both conditions are true; only one clause should be returned
+    const state = buildState({
+      victory: true,
+      victoryType: 'primary',
+      metrics: { ...buildState().metrics, codeHealth: -20, satisfaction: 10 }
+    });
+    expect(generateTradeoffClause(state)).toBe(
+      'The codebase is fragile. Whatever comes next will be harder than this was.'
+    );
   });
 });
